@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoho Mail — Business Email Hosting India</title>
+<style>
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Light.ttf') format('truetype'); font-weight: 300; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Medium.otf') format('opentype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Semibold_Italic.ttf') format('truetype'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi'; src: url('Zoho_Puvi_Extrabold.otf') format('opentype'); font-weight: 800; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi Serif'; src: url('Zoho_Puvi_Serif_Regular.otf') format('opentype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Zoho Puvi Serif'; src: url('Zoho_Puvi_Serif_Bold.otf') format('opentype'); font-weight: 700; font-style: normal; }
+:root {
+  --orange: #e03e2d;
+  --orange-light: #ff6b52;
+  --dark: #1a1a1a;
+  --dark-bg: #141414;
+  --gray-100: #f7f7f5;
+  --gray-200: #efefec;
+  --gray-300: #ddd;
+  --gray-400: #999;
+  --gray-500: #777;
+  --gray-600: #555;
+  --white: #ffffff;
+  --blue-deep: #1a3a7a;
+  --green: #2e7d32;
+  --peach-start: #fef5f0;
+  --peach-end: #fdeee6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Zoho Puvi', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; }
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 48px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--dark); text-decoration: none; }
+.nav-logo svg { width: 34px; height: 34px; }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--gray-600); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+
+/* ===== HERO ===== */
+.hero-outer { position: relative; background: linear-gradient(180deg, var(--white) 40%, var(--peach-start) 70%, var(--peach-end) 100%); }
+.hero {
+  position: relative;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 80px 48px 120px;
+  max-width: 1240px; margin: 0 auto; gap: 48px;
+}
+.hero-left { flex: 1; max-width: 580px; padding-top: 20px; }
+.hero-headline {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 60px; font-weight: 700; line-height: 1.08;
+  color: var(--dark); letter-spacing: -1px; margin-bottom: 28px;
+}
+.hero-headline .hl { color: var(--orange); }
+.hero-sub { font-size: 17px; line-height: 1.75; color: var(--gray-500); max-width: 480px; }
+.hero-sub strong {
+  color: var(--dark); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--orange);
+  text-underline-offset: 3px; text-decoration-thickness: 2px;
+}
+
+/* Hero floating objects */
+.hero-objects { position: absolute; bottom: 40px; left: 48px; width: 520px; height: 200px; pointer-events: none; }
+.hfloat { position: absolute; }
+.hf1 { bottom: 80px; left: 0; animation: hfloat 5s ease-in-out infinite; }
+.hf2 { bottom: 90px; left: 220px; animation: hfloat 5s ease-in-out infinite 1.2s; }
+.hf3 { bottom: 0; left: 40px; animation: hfloat 6s ease-in-out infinite 0.5s; }
+.hf4 { bottom: 0; left: 160px; animation: hfloat 6s ease-in-out infinite 1.8s; }
+.hf5 { bottom: -10px; left: 300px; animation: hfloat 6s ease-in-out infinite 2.5s; }
+@keyframes hfloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+/* Hero form */
+.hero-form {
+  width: 370px; flex-shrink: 0;
+  background: var(--white); border-radius: 16px;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.03);
+  padding: 30px 26px;
+}
+.form-title { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+.form-tabs { display: flex; gap: 18px; margin-bottom: 18px; }
+.form-tab { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gray-500); cursor: pointer; }
+.form-tab .radio { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #ccc; position: relative; }
+.form-tab.active .radio { border-color: #1a73e8; }
+.form-tab.active .radio::after { content:''; position:absolute; top:3px; left:3px; width:6px; height:6px; border-radius:50%; background:#1a73e8; }
+.form-tab.active { color: var(--dark); font-weight: 500; }
+.form-input {
+  width: 100%; padding: 11px 14px;
+  border: 1px solid #e0e0e0; border-radius: 8px;
+  font-size: 14px; font-family: 'Zoho Puvi', sans-serif;
+  margin-bottom: 10px; outline: none; transition: border-color 0.2s; color: #333;
+}
+.form-input::placeholder { color: #bbb; }
+.form-input:focus { border-color: var(--orange); }
+.form-check { display:flex; align-items:center; gap:8px; margin:12px 0 16px; font-size:12px; color:var(--gray-500); }
+.form-check .cb { width:18px; height:18px; border-radius:4px; background:var(--green); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.form-btn {
+  width:100%; padding:13px; background:var(--orange); color:#fff; border:none; border-radius:8px;
+  font-size:14px; font-weight:700; font-family:'Zoho Puvi',sans-serif; letter-spacing:0.5px; cursor:pointer; transition:background 0.2s;
+}
+.form-btn:hover { background:#c7342a; }
+.form-social { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; font-size:12px; color:#aaa; }
+.social-icon { width:26px; height:26px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; background:#f5f5f5; cursor:pointer; transition:transform 0.15s; }
+.social-icon:hover { transform:scale(1.1); }
+
+/* ===== FLIP CARDS ===== */
+.flip-section {
+  padding: 100px 48px 80px;
+  background: linear-gradient(180deg, var(--peach-end) 0%, var(--white) 20%);
+}
+.flip-header { text-align: center; margin-bottom: 56px; }
+.flip-header h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 44px; font-weight: 700; line-height: 1.18; color: var(--dark); margin-bottom: 16px;
+}
+.flip-header p { font-size: 17px; color: var(--gray-500); }
+.flip-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; max-width: 960px; margin: 0 auto; }
+.fc-wrap { width: 280px; height: 340px; perspective: 900px; cursor: pointer; }
+.fc-card { width:100%; height:100%; position:relative; transition:transform 0.6s cubic-bezier(0.4,0,0.2,1); transform-style:preserve-3d; }
+.fc-wrap:hover .fc-card { transform: rotateY(180deg); }
+.fc-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; padding:28px 24px; display:flex; flex-direction:column; }
+.fc-front { background:#fff; border:2px solid #f0ddd4; box-shadow:8px 8px 0 #fde8dd, 16px 16px 0 #fef3ed; }
+.fc-back { background:var(--blue-deep); transform:rotateY(180deg); box-shadow:8px 8px 0 #0d2656, 16px 16px 0 #091a3d; }
+.fc-label { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:10px; }
+.fc-front .fc-label { color:var(--orange); }
+.fc-back .fc-label { color:rgba(255,255,255,0.45); }
+.fc-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+.fc-front .fc-icon { background:#fff0eb; }
+.fc-back .fc-icon { background:rgba(255,255,255,0.12); }
+.fc-title { font-size:20px; font-weight:700; margin:0 0 10px; }
+.fc-front .fc-title { color:var(--dark); }
+.fc-back .fc-title { color:#fff; }
+.fc-desc { font-size:14px; line-height:1.65; margin:0; }
+.fc-front .fc-desc { color:var(--gray-500); }
+.fc-back .fc-desc { color:rgba(255,255,255,0.75); }
+.fc-hint { margin-top:auto; font-size:12px; display:flex; align-items:center; gap:4px; }
+.fc-front .fc-hint { color:#ccc; }
+.fc-back .fc-hint { color:rgba(255,255,255,0.35); }
+.fc-float1 { animation: fcf 4.5s ease-in-out infinite; }
+.fc-float2 { animation: fcf 4.5s ease-in-out infinite 0.8s; }
+.fc-float3 { animation: fcf 4.5s ease-in-out infinite 1.6s; }
+@keyframes fcf { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* ===== TRUST / SOCIAL PROOF ===== */
+.trust-section { padding: 100px 48px 80px; background: var(--gray-100); }
+.trust-header { text-align: center; margin-bottom: 16px; }
+.trust-header h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--dark);
+}
+.trust-sub { text-align: center; font-size: 17px; color: var(--gray-500); max-width: 560px; margin: 0 auto 48px; line-height: 1.7; }
+.trust-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 56px; max-width: 620px; margin-left: auto; margin-right: auto; }
+.trust-badge {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: 40px; padding: 10px 20px; font-size: 14px; font-weight: 500; color: var(--dark);
+}
+.trust-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
+.testimonials { display: flex; gap: 20px; justify-content: center; align-items: center; max-width: 960px; margin: 0 auto 24px; }
+.testimonial-card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 16px;
+  padding: 28px 24px; width: 300px; flex-shrink: 0; transition: transform 0.3s;
+}
+.testimonial-card.featured { transform: scale(1.05); border-color: transparent; box-shadow: 0 8px 32px rgba(224,62,45,0.1); }
+.tq { font-size: 14px; line-height: 1.7; color: var(--gray-600); margin-bottom: 20px; font-style: italic; }
+.tauthor { display: flex; align-items: center; gap: 12px; }
+.tavatar {
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 14px; color: #fff; flex-shrink: 0;
+}
+.tavatar.a1 { background: #999; }
+.tavatar.a2 { background: linear-gradient(135deg, #f8b4b4, #e03e2d); }
+.tavatar.a3 { background: #999; }
+.tname { font-size: 14px; font-weight: 600; color: var(--dark); }
+.trole { font-size: 12px; color: var(--gray-400); }
+.carousel-nav { display: flex; justify-content: center; gap: 12px; margin-top: 28px; margin-bottom: 48px; }
+.carousel-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gray-300);
+  background: var(--white); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.carousel-btn:hover { border-color: var(--orange); color: var(--orange); }
+.compliance-label { text-align: center; font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+.compliance-row { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; align-items: center; opacity: 0.6; }
+.compliance-item { font-size: 12px; color: var(--gray-400); text-align: center; font-weight: 500; }
+
+/* ===== FEATURES BENTO ===== */
+.features-section { padding: 100px 48px 80px; max-width: 1100px; margin: 0 auto; }
+.features-header { margin-bottom: 48px; }
+.features-header h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--dark);
+}
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+}
+.bento-card {
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 20px;
+  padding: 32px 28px; position: relative; overflow: hidden; transition: box-shadow 0.3s;
+}
+.bento-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+.bento-card .bc-illus {
+  position: absolute; top: 0; right: 0; width: 200px; height: 200px;
+  background: linear-gradient(135deg, rgba(254,240,235,0.8), rgba(253,220,210,0.4));
+  border-radius: 0 20px 0 100%;
+}
+.bento-card h3 { font-size: 22px; font-weight: 700; color: var(--dark); margin-bottom: 10px; position: relative; z-index: 1; }
+.bento-card p { font-size: 14px; line-height: 1.7; color: var(--gray-500); max-width: 320px; position: relative; z-index: 1; }
+.bento-card .bc-icon {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; position: relative; z-index: 1;
+}
+.bento-card .bc-icon.orange-bg { background: #fff0eb; }
+.bento-card .bc-icon.red-bg { background: #fce8e8; }
+.bento-card .bc-icon.green-bg { background: #e8f5e9; }
+.bento-card .bc-icon.blue-bg { background: #e3f2fd; }
+.bento-card .bc-icon.gray-bg { background: #f0f0f0; }
+.bento-card .bc-icon.purple-bg { background: #f3e5f5; }
+.bc-pills { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; position: relative; z-index: 1; }
+.bc-pill {
+  display: inline-flex; align-items: center; gap: 6px; background: var(--orange); color: #fff;
+  font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; width: fit-content;
+}
+.bento-sm { grid-column: span 1; }
+.bento-lg { grid-column: span 1; min-height: 260px; }
+
+/* ===== SETUP (DARK) ===== */
+.setup-section { padding: 100px 48px 80px; background: var(--dark-bg); }
+.setup-header { text-align: center; margin-bottom: 56px; }
+.setup-header h2 { font-family:'Zoho Puvi Serif',serif; font-size:44px; font-weight: 700; color:#fff; margin-bottom:8px; }
+.setup-header .sub-orange { color: var(--orange); }
+.stepper { display: flex; align-items: flex-start; justify-content: center; gap: 0; max-width: 800px; margin: 0 auto 56px; position: relative; }
+.step { text-align: center; width: 260px; position: relative; }
+.step-num {
+  width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; margin: 0 auto 20px; position: relative; z-index: 2;
+}
+.step-num.active { background: var(--orange); color: #fff; }
+.step-num.inactive { background: transparent; border: 2px solid #444; color: #666; }
+.step h3 { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+.step h3.orange-text { color: var(--orange); }
+.step p { font-size: 14px; color: #888; line-height: 1.65; padding: 0 10px; }
+.step-line {
+  position: absolute; top: 24px; left: calc(50% + 24px); width: calc(100% - 48px);
+  height: 2px; background: #333; z-index: 1;
+}
+.step-line::after { content:''; position:absolute; top:-3px; right:-4px; width:8px; height:8px; border-radius:50%; background:#444; }
+.handbook-cta {
+  max-width: 700px; margin: 0 auto; background: #1e1e1e; border-radius: 16px;
+  padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.handbook-cta h3 { font-size: 22px; font-weight: 600; color: #fff; line-height: 1.4; }
+.handbook-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid #555; border-radius: 10px; padding: 12px 24px;
+  font-size: 14px; font-weight: 500; color: #fff; background: transparent;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap; text-decoration: none;
+}
+.handbook-btn:hover { border-color: var(--orange); color: var(--orange); }
+.setup-footnote { text-align: center; font-size: 13px; color: #555; margin-top: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* ===== COMPARISON ===== */
+.compare-section { padding: 100px 48px 0; }
+.compare-header { text-align: center; margin-bottom: 12px; }
+.compare-label { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; text-align: center; }
+.compare-header h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--dark); margin-bottom: 48px;
+}
+.compare-table { max-width: 860px; margin: 0 auto; }
+.ct-header { display: flex; gap: 16px; margin-bottom: 8px; }
+.ct-col-head {
+  flex: 1; padding: 16px 20px; border-radius: 12px;
+  display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600;
+}
+.ct-col-head.with { background: var(--orange); color: #fff; }
+.ct-col-head.without { background: var(--gray-200); color: var(--gray-600); }
+.ct-col-head svg { width: 22px; height: 22px; }
+.ct-row { display: flex; gap: 16px; margin-bottom: 4px; }
+.ct-cell {
+  flex: 1; padding: 16px 20px; border-radius: 10px; font-size: 14px; line-height: 1.6;
+  display: flex; align-items: center; gap: 12px; background: var(--gray-100);
+}
+.ct-cell.good { color: var(--dark); }
+.ct-cell.bad { color: var(--gray-500); background: #fff; }
+.ct-icon { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.ct-icon.orange { color: var(--orange); }
+.ct-icon.red { color: #ccc; }
+
+/* ===== FINAL CTA ===== */
+.final-cta-section { position: relative; background: var(--dark-bg); padding: 120px 48px 80px; margin-top: 80px; }
+.envelope-overlay {
+  position: absolute; top: -80px; left: 0; right: 0; height: 160px; overflow: hidden;
+}
+.envelope-overlay::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 52vw solid transparent; border-right: 52vw solid transparent;
+  border-top: 160px solid var(--white);
+}
+.final-cta-content { text-align: center; max-width: 640px; margin: 0 auto; }
+.final-cta-content h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 44px; font-weight: 700; color: var(--orange); line-height: 1.2; margin-bottom: 20px;
+}
+.final-cta-content p { font-size: 17px; color: #999; line-height: 1.7; margin-bottom: 36px; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; }
+.cta-primary {
+  padding: 14px 36px; background: var(--orange); color: #fff; border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 700; font-family: 'Zoho Puvi', sans-serif; cursor: pointer;
+  transition: background 0.2s; text-decoration: none;
+}
+.cta-primary:hover { background: #c7342a; }
+.cta-secondary {
+  padding: 14px 36px; background: transparent; color: #fff; border: 1px solid #555; border-radius: 10px;
+  font-size: 15px; font-weight: 500; font-family: 'Zoho Puvi', sans-serif; cursor: pointer;
+  transition: all 0.2s; text-decoration: none;
+}
+.cta-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ===== FAQ ===== */
+.faq-section { padding: 100px 48px 100px; max-width: 760px; margin: 0 auto; }
+.faq-label { font-size: 13px; font-weight: 600; color: var(--orange); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+.faq-header h2 {
+  font-family: 'Zoho Puvi Serif', serif;
+  font-size: 40px; font-weight: 700; color: var(--dark); margin-bottom: 40px;
+}
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 0; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--dark);
+  transition: color 0.2s; user-select: none;
+}
+.faq-q:hover { color: var(--orange); }
+.faq-q .faq-arrow { width: 20px; height: 20px; transition: transform 0.3s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 15px; line-height: 1.75; color: var(--gray-500);
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+/* ===== CYCLING WORD ===== */
+.cycle-word {
+  display: inline-block;
+  position: relative;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.cycle-word.fade-out { opacity: 0; transform: translateY(12px); }
+.cycle-word.fade-in { opacity: 1; transform: translateY(0); }
+
+/* ===== FOOTER ===== */
+.footer { padding: 32px 48px; background: var(--gray-100); text-align: center; font-size: 13px; color: var(--gray-400); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.7s ease, transform 0.7s ease; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 34 34" fill="none">
+      <rect width="34" height="34" rx="8" fill="#e03e2d"/>
+      <path d="M7 12l10 6.5L27 12M7 12v10l10 6.5L27 22V12" stroke="#fff" stroke-width="2" stroke-linejoin="round" fill="none"/>
+    </svg>
+    Zoho Mail
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Features</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Resources</a></li>
+    <li><a href="#">Customers</a></li>
+    <li><a href="#">Partner with us</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<div class="hero-outer">
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="hero-headline">Business email<br>that simplifies<br><span class="hl"><span class="cycle-word" id="cycleWord">security.</span></span></h1>
+    <p class="hero-sub">Zoho Mail is trusted by 5,50,000+ businesses to host professional email. It's <strong>secure</strong>, <strong>affordable</strong>, and <strong>stored</strong> right here in India.</p>
+    <div class="hero-objects">
+      <div class="hfloat hf1">
+        <svg width="68" height="76" viewBox="0 0 68 76" fill="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="68" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#FF8A65"/><stop offset="1" stop-color="#E03E2D"/></linearGradient></defs><path d="M34 4L8 17v22c0 15 11 26 26 33 15-7 26-18 26-33V17L34 4z" fill="url(#sg)" opacity="0.85"/><path d="M26 38l6 6 11-13" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="hfloat hf2">
+        <svg width="74" height="58" viewBox="0 0 74 58" fill="none"><defs><linearGradient id="eg" x1="0" y1="0" x2="74" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7043"/><stop offset="1" stop-color="#E03E2D"/></linearGradient></defs><rect x="3" y="6" width="68" height="46" rx="8" fill="url(#eg)" opacity="0.85"/><path d="M3 14l34 20 34-20" stroke="#fff" stroke-width="2" opacity="0.7"/></svg>
+      </div>
+      <div class="hfloat hf3"><svg width="44" height="44" viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="8" fill="#e8ddd4" opacity="0.6"/></svg></div>
+      <div class="hfloat hf4"><svg width="36" height="36" viewBox="0 0 36 36"><rect x="3" y="3" width="30" height="30" rx="6" fill="#f0e5dc" opacity="0.5"/></svg></div>
+      <div class="hfloat hf5"><svg width="48" height="48" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#ddd5cc" opacity="0.45"/></svg></div>
+    </div>
+  </div>
+  <div class="hero-form">
+    <div class="form-title">Get started with ad-free email.</div>
+    <div class="form-tabs">
+      <div class="form-tab active"><span class="radio"></span> Business Email</div>
+      <div class="form-tab"><span class="radio"></span> Personal Email</div>
+    </div>
+    <input class="form-input" type="text" placeholder="Full name">
+    <input class="form-input" type="email" placeholder="Business mail">
+    <input class="form-input" type="password" placeholder="Password">
+    <input class="form-input" type="tel" placeholder="Phone number">
+    <div class="form-check">
+      <span class="cb"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      I agree to the Terms of Service and Privacy Policy.
+    </div>
+    <button class="form-btn">SIGN UP FOR FREE</button>
+    <div class="form-social">
+      or sign in using
+      <span class="social-icon"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#f0f0f0"/><text x="9" y="13" text-anchor="middle" font-size="10" fill="#555" font-weight="700">G</text></svg></span>
+      <span class="social-icon"><svg width="18" height="18" viewBox="0 0 18 18"><rect width="18" height="18" rx="3" fill="#0077B5"/><text x="9" y="13" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">in</text></svg></span>
+      <span class="social-icon"><svg width="18" height="18" viewBox="0 0 18 18"><rect width="18" height="18" rx="3" fill="#00A4EF"/><rect x="1" y="1" width="7" height="7" fill="#F25022"/><rect x="10" y="1" width="7" height="7" fill="#7FBA00"/><rect x="1" y="10" width="7" height="7" fill="#00A4EF"/><rect x="10" y="10" width="7" height="7" fill="#FFB900"/></svg></span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== FLIP CARDS ===== -->
+<section class="flip-section">
+  <div class="flip-header reveal">
+    <h2>You've outgrown<br>your email provider.<br>You just haven't<br>switched yet.</h2>
+    <p>If any of this sounds familiar, you're not alone.</p>
+  </div>
+  <div class="flip-grid">
+    <div class="fc-wrap fc-float1 reveal">
+      <div class="fc-card">
+        <div class="fc-face fc-front">
+          <div class="fc-label">The problem</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6" stroke="#e03e2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="fc-title">Unpredictable pricing</div>
+          <div class="fc-desc">Hidden fees, surprise hikes, and per-user costs that inflate with every hire. Budgeting becomes guesswork.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">The fix</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="fc-title">Transparent pricing</div>
+          <div class="fc-desc">Flat-rate plans. No per-user surprises. No hidden fees for compliance or archiving. What you see is what you pay.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M10 4L4 10M4 4l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-wrap fc-float2 reveal">
+      <div class="fc-card">
+        <div class="fc-face fc-front">
+          <div class="fc-label">The problem</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#e03e2d" stroke-width="2"/><line x1="4" y1="4" x2="20" y2="20" stroke="#e03e2d" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="fc-title">Unreachable support</div>
+          <div class="fc-desc">Chatbots loop you in circles. Tickets go unanswered for days. When email goes down, there's no one on the other end.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">The fix</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="fc-title">24×7 human support</div>
+          <div class="fc-desc">Real engineers via email, phone, or live chat — around the clock, on every plan. Average first-response under 1 hour.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M10 4L4 10M4 4l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-wrap fc-float3 reveal">
+      <div class="fc-card">
+        <div class="fc-face fc-front">
+          <div class="fc-label">The problem</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#e03e2d" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="#e03e2d" stroke-width="2"/><line x1="2" y1="2" x2="22" y2="22" stroke="#e03e2d" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="fc-title">Your data is the product</div>
+          <div class="fc-desc">"Free" email scans your inbox for ad targeting. Your business data sits on servers you don't control — often outside India.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-label">The fix</div>
+          <div class="fc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="fc-title">Ad-free, privacy-first</div>
+          <div class="fc-desc">Zero ads. Zero inbox scanning. Fully encrypted. Never sold or shared. Complete data residency in India.</div>
+          <div class="fc-hint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M10 4L4 10M4 4l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Hover to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<section class="trust-section">
+  <div class="trust-header reveal"><h2>5,50,000+ businesses<br>already made the switch</h2></div>
+  <p class="trust-sub reveal">Lower your email hosting costs by up to 60% compared to Google Workspace. Migrate without downtime. Get 24×7 support from real people.</p>
+
+  <div class="trust-badges reveal">
+    <div class="trust-badge"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#e03e2d" stroke-width="1.5"/><path d="M10 6v4l2.5 2.5" stroke="#e03e2d" stroke-width="1.5" stroke-linecap="round"/></svg>99.9% uptime SLA</div>
+    <div class="trust-badge"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.3L10 14.5 5.1 17l.9-5.3-4-3.9 5.5-.8z" stroke="#e03e2d" stroke-width="1.5" fill="none"/></svg>VB Spam Award winner</div>
+    <div class="trust-badge"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#e03e2d" stroke-width="1.5"/><path d="M6 10h8M10 6v8" stroke="#e03e2d" stroke-width="1.5" stroke-linecap="round"/></svg>Official email provider for the Government of India</div>
+    <div class="trust-badge"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2L4 6v5c0 4.4 2.6 8.5 6 10 3.4-1.5 6-5.6 6-10V6l-6-4z" stroke="#e03e2d" stroke-width="1.5" fill="none"/></svg>100% India data residency</div>
+    <div class="trust-badge"><svg viewBox="0 0 20 20" fill="none"><path d="M16 4H4v12h12V4zM4 8h12M8 4v12" stroke="#e03e2d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No user limits</div>
+  </div>
+
+  <div class="testimonials reveal">
+    <div class="testimonial-card">
+      <div class="tq">"Privacy was our top concern. With Zoho Mail, we know exactly where our data is stored. No ads, no tracking — just email that works."</div>
+      <div class="tauthor"><div class="tavatar a1">YM</div><div><div class="tname">Yash M</div><div class="trole">MD and Owner of GiPLA</div></div></div>
+    </div>
+    <div class="testimonial-card featured">
+      <div class="tq">"We migrated 500+ mailboxes without losing a single email. Zoho Mail's migration tools are truly enterprise-grade."</div>
+      <div class="tauthor"><div class="tavatar a2">YM</div><div><div class="tname">Yossi Mlynsky</div><div class="trole">CEO and Founder, Upstack</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="tq">"The admin controls are exactly what we needed. Managing users, policies, and security is intuitive and powerful."</div>
+      <div class="tauthor"><div class="tavatar a3">YR</div><div><div class="tname">Yogeshwar R</div><div class="trole">Beesquare Network Pvt Ltd.</div></div></div>
+    </div>
+  </div>
+
+  <div class="carousel-nav">
+    <button class="carousel-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="carousel-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div class="compliance-label reveal">Compliance badges</div>
+  <div class="compliance-row reveal">
+    <div class="compliance-item">ISO 27001</div>
+    <div class="compliance-item">ISO 27701</div>
+    <div class="compliance-item">ISO 27017</div>
+    <div class="compliance-item">ISO 27018</div>
+    <div class="compliance-item">ISO 9001</div>
+    <div class="compliance-item">ISO 22301</div>
+    <div class="compliance-item">GDPR</div>
+    <div class="compliance-item">SOC 2</div>
+    <div class="compliance-item">HIPAA</div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section">
+  <div class="features-header reveal">
+    <h2>Everything your business needs.<br>Nothing it doesn't.</h2>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-card bento-lg reveal">
+      <div class="bc-illus"></div>
+      <div class="bc-icon orange-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="3" stroke="#e03e2d" stroke-width="1.5"/><path d="M2 8l9 5 9-5" stroke="#e03e2d" stroke-width="1.5"/></svg></div>
+      <h3>Custom @yourcompany.com email</h3>
+      <p>Professional business email addresses that strengthen your brand and build client trust. SPF, DKIM, BIMI, & DMARC built in.</p>
+
+    </div>
+    <div class="bento-card bento-lg reveal">
+      <div class="bc-illus"></div>
+      <div class="bc-icon red-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L5 5.5v5c0 4 2.4 7.7 6 9.5 3.6-1.8 6-5.5 6-9.5v-5L11 2z" stroke="#c62828" stroke-width="1.5"/><path d="M8 11l2 2 4-4" stroke="#c62828" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Enterprise-grade encryption</h3>
+      <p>TLS, S/MIME, and AES-256 encryption at rest. Meets compliance requirements for BFSI, healthcare, and government.</p>
+    </div>
+    <div class="bento-card bento-sm reveal">
+      <div class="bc-icon green-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L5 5.5v5c0 4 2.4 7.7 6 9.5 3.6-1.8 6-5.5 6-9.5v-5L11 2z" stroke="#2e7d32" stroke-width="1.5"/><path d="M8 12l6-4M8 8l6 4" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Award winning spam blocker</h3>
+      <p>Strong spam and phishing blockers keep you safe from socially-engineered email attacks.</p>
+    </div>
+    <div class="bento-card bento-sm reveal">
+      <div class="bc-illus" style="background: linear-gradient(135deg, rgba(240,235,254,0.8), rgba(220,210,253,0.4));"></div>
+      <div class="bc-icon blue-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="16" height="16" rx="3" stroke="#1565c0" stroke-width="1.5"/><path d="M7 8h8M7 11h5M7 14h6" stroke="#1565c0" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Granular admin controls</h3>
+      <p>Role-based access, custom security policies, audit logs, and eDiscovery. Full visibility and control for IT administrators.</p>
+    </div>
+    <div class="bento-card bento-sm reveal">
+      <div class="bc-icon gray-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 8l3-3M19 8l-3-3M6 8a5 5 0 0010 0" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="3" x2="19" y2="19" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Offline & cross-platform access</h3>
+      <p>Native desktop apps, mobile apps, and offline access. Your team stays productive — even without internet.</p>
+    </div>
+    <div class="bento-card bento-sm reveal">
+      <div class="bc-icon orange-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="4" width="18" height="14" rx="3" stroke="#e03e2d" stroke-width="1.5"/><path d="M2 8l9 5 9-5" stroke="#e03e2d" stroke-width="1.5"/><path d="M15 2v4M18 2v4" stroke="#e03e2d" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <h3>Retention, backup & recovery</h3>
+      <p>Never lose a critical email. Configurable retention policies, point-in-time recovery, and automated backups.</p>
+    </div>
+    <div class="bento-card bento-sm reveal" style="grid-column: span 2;">
+      <div class="bc-icon purple-bg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#7b1fa2" stroke-width="1.5"/><line x1="4" y1="4" x2="18" y2="18" stroke="#7b1fa2" stroke-width="1.5" stroke-linecap="round"/><text x="11" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#7b1fa2" font-family="DM Sans">AD</text></svg></div>
+      <h3>Ad-free, tracking-free.</h3>
+      <p>Your inbox is yours. We don't read your emails or show you ads. Ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SETUP ===== -->
+<section class="setup-section">
+  <div class="setup-header reveal">
+    <h2>Set up business email</h2>
+    <h2 class="sub-orange">Get started in 3 easy steps</h2>
+  </div>
+  <div class="stepper reveal">
+    <div class="step">
+      <div class="step-num active">1</div>
+      <h3 class="orange-text">Choose your plan</h3>
+      <p>Pick the plan that fits your team size and compliance needs — or talk to our solutions team for tailored plans.</p>
+    </div>
+    <div class="step">
+      <div class="step-line"></div>
+      <div class="step-num inactive">2</div>
+      <h3>Connect your domain</h3>
+      <p>Register a new domain through Zoho, or connect your existing domain with guided DNS setup.</p>
+    </div>
+    <div class="step">
+      <div class="step-line"></div>
+      <div class="step-num inactive">3</div>
+      <h3>Migrate your data</h3>
+      <p>Use our free, automated migration tool to move emails, contacts, and calendars from Google Workspace, Microsoft 365, or any IMAP provider.</p>
+    </div>
+  </div>
+  <div class="handbook-cta reveal">
+    <h3>Get better prepared<br>for the migration</h3>
+    <a href="#" class="handbook-btn">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="1" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 5h6M6 8h6M6 11h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Download Free Handbook &rarr;
+    </a>
+  </div>
+  <p class="setup-footnote reveal">*Migration can take a few hours to a few days, depending on complexity. We'll accurately replicate your email setup and data.</p>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section class="compare-section">
+  <div class="compare-header reveal">
+    <div class="compare-label">Business Email Benefits</div>
+    <h2>We know switching is hard.<br>But not switching could be harder.</h2>
+  </div>
+  <div class="compare-table reveal">
+    <div class="ct-header">
+      <div class="ct-col-head with"><svg viewBox="0 0 22 22" fill="none"><path d="M20 6L9 17l-5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>With Zoho Mail</div>
+      <div class="ct-col-head without"><svg viewBox="0 0 22 22" fill="none"><path d="M6 6l10 10M16 6L6 16" stroke="#999" stroke-width="2" stroke-linecap="round"/></svg>Without Zoho Mail</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M15 5H7.5a3 3 0 100 6h5a3 3 0 110 6H5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Cut email hosting costs by up to 60%</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>Escalating per-user fees with hidden add-ons</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L5 5v4.5c0 3.7 2.1 7.2 5 8.5 2.9-1.3 5-4.8 5-8.5V5l-5-3z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div>100% data residency in India</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>Data stored in US/EU with unclear transfer policies</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Reinvest savings into your business</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>IT budget consumed by overpriced licenses</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M18 14v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2M10 2v12M6 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>24×7 human support + dedicated migration help</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>Bot-first support with multi-day ticket resolution</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>No ads, no inbox scanning, full encryption</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>Vague privacy policies; data used for ad-targeting</div>
+    </div>
+    <div class="ct-row">
+      <div class="ct-cell good"><div class="ct-icon orange"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 3h14v14H3V3zM3 7h14M7 3v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>No user limits on any plan</div>
+      <div class="ct-cell bad"><div class="ct-icon red"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>Costs scale linearly with headcount</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta-section">
+  <div class="envelope-overlay"></div>
+  <div class="final-cta-content reveal">
+    <h2>Host your business email<br>with Zoho Mail</h2>
+    <p>Start your free trial today — or talk to a solutions expert who can walk you through pricing, migration, and compliance.</p>
+    <div class="cta-buttons">
+      <a href="#" class="cta-primary">GET STARTED</a>
+      <a href="#" class="cta-secondary">Talk to an Expert</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="faq-label reveal">Business Email Hosting</div>
+  <div class="faq-header reveal"><h2>Frequently Asked Questions</h2></div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">How is business email hosting different from normal emails?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Business email hosting lets you send and receive email using your company's domain (e.g., <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b3ddd2ded6f3cadcc6c1d0dcdec3d2ddca9dd0dcde">[email&#160;protected]</a>) through a dedicated, secure email platform — instead of free consumer services like Gmail or Yahoo.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">How do I migrate from Google Workspace to Zoho Mail?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Use Zoho Mail's free migration tool to transfer emails, contacts, and calendars automatically. Our migration specialists can also handle the process for you at no additional cost.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">Is Zoho Mail compliant with Indian data residency requirements?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Yes. All Zoho Mail data is stored exclusively in data centres located in India. Zoho Mail is the official email provider for the Government of India and holds ISO 27001, ISO 27701, SOC 2, GDPR, and HIPAA certifications.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">How does Zoho Mail pricing compare to Google Workspace and Microsoft 365?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Zoho Mail plans start at a fraction of the cost of comparable Google Workspace or Microsoft 365 tiers. Most businesses save up to 60% after switching, with no per-user limits on any plan.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">Does Zoho Mail support SPF, DKIM, and DMARC?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Yes. SPF, DKIM, and DMARC authentication is built in and configurable from the admin console. This protects your domain from phishing and email spoofing without manual DNS complexity.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">Can I use Zoho Mail offline?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Yes. Zoho Mail offers native desktop and mobile apps with offline access, so your team can read and compose emails without an internet connection.</div>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">What support does Zoho Mail offer?<svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="faq-a">Every Zoho Mail paid plan includes 24×7 support via email, phone, and live chat — from real engineers, not chatbots.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">&copy; 2026 Zoho Corporation. All rights reserved.</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// Cycling word animation
+(function() {
+  const words = ['security.', 'privacy.', 'costs.', 'compliance.'];
+  let index = 0;
+  const el = document.getElementById('cycleWord');
+  if (!el) return;
+  el.classList.add('fade-in');
+
+  setInterval(() => {
+    el.classList.remove('fade-in');
+    el.classList.add('fade-out');
+    setTimeout(() => {
+      index = (index + 1) % words.length;
+      el.textContent = words[index];
+      el.classList.remove('fade-out');
+      el.classList.add('fade-in');
+    }, 400);
+  }, 2500);
+})();
+
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  ent
